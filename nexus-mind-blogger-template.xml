@@ -1,0 +1,2614 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true' b:templateUrl='index.xml' b:templateVersion='1.0.0' expr:dir='data:blog.languageDirection' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+
+<head>
+  <meta charset='UTF-8'/>
+  <meta content='width=device-width, initial-scale=1.0, maximum-scale=5.0' name='viewport'/>
+  <meta content='IE=edge' http-equiv='X-UA-Compatible'/>
+
+  <!-- SEO Meta Tags -->
+  <b:if cond='data:blog.pageType == &quot;index&quot;'>
+    <title><data:blog.title/> - La puerta al futuro digital</title>
+    <meta expr:content='data:blog.metaDescription' name='description'/>
+  <b:else/>
+    <b:if cond='data:blog.pageType == &quot;item&quot;'>
+      <title><data:blog.pageName/> | <data:blog.title/></title>
+    <b:else/>
+      <title><data:blog.pageName/> | <data:blog.title/></title>
+    </b:if>
+  </b:if>
+
+  <meta content='Inteligencia Artificial, Tecnología, Aplicaciones, Tutoriales, Recursos Digitales' name='keywords'/>
+  <meta content='index, follow' name='robots'/>
+  <link expr:href='data:blog.canonicalUrl' rel='canonical'/>
+
+  <!-- Open Graph -->
+  <meta expr:content='data:blog.title' property='og:site_name'/>
+  <b:if cond='data:blog.pageType == &quot;item&quot;'>
+    <meta expr:content='data:blog.pageName' property='og:title'/>
+    <meta content='article' property='og:type'/>
+  <b:else/>
+    <meta expr:content='data:blog.title' property='og:title'/>
+    <meta content='website' property='og:type'/>
+  </b:if>
+  <meta expr:content='data:blog.canonicalUrl' property='og:url'/>
+  <meta content='La puerta al futuro digital' property='og:description'/>
+
+  <!-- Twitter Card -->
+  <meta content='summary_large_image' name='twitter:card'/>
+  <meta expr:content='data:blog.title' name='twitter:site'/>
+
+  <!-- Schema.org -->
+  <script type='application/ld+json'>
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "NEXUS MIND",
+    "description": "La puerta al futuro digital",
+    "url": "<data:blog.homepageUrl/>"
+  }
+  </script>
+
+  <!-- Favicon -->
+  <link href='https://www.blogger.com/favicon.ico' rel='icon' type='image/x-icon'/>
+
+  <!-- Google Fonts -->
+  <link href='https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap' rel='stylesheet'/>
+
+  <!-- Font Awesome -->
+  <link href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css' rel='stylesheet'/>
+
+  <b:skin><![CDATA[
+
+/* ============================================
+   NEXUS MIND - CSS Principal
+   Futurista | Dark Mode | Glassmorphism
+============================================ */
+
+:root {
+  --primary: #0066ff;
+  --primary-dark: #0044cc;
+  --secondary: #7c3aed;
+  --accent: #06d6a0;
+  --neon-blue: #00d4ff;
+  --neon-purple: #bf5fff;
+  --neon-green: #39ff14;
+  --bg-dark: #050510;
+  --bg-card: #0a0a1a;
+  --bg-card2: #0f0f22;
+  --bg-glass: rgba(10, 10, 30, 0.7);
+  --border-glass: rgba(0, 212, 255, 0.15);
+  --text-primary: #e8eaf6;
+  --text-secondary: #9ca3af;
+  --text-muted: #6b7280;
+  --gradient-main: linear-gradient(135deg, #0066ff 0%, #7c3aed 100%);
+  --gradient-neon: linear-gradient(135deg, #00d4ff 0%, #bf5fff 100%);
+  --shadow-neon: 0 0 20px rgba(0, 212, 255, 0.3);
+  --shadow-purple: 0 0 20px rgba(191, 95, 255, 0.3);
+  --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.4);
+  --radius: 12px;
+  --radius-lg: 20px;
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-primary);
+  font-family: 'Inter', sans-serif;
+  line-height: 1.7;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* Background animated grid */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background-image:
+    linear-gradient(rgba(0, 212, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 212, 255, 0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+body > * { position: relative; z-index: 1; }
+
+a { color: var(--neon-blue); text-decoration: none; transition: var(--transition); }
+a:hover { color: var(--neon-purple); }
+
+img { max-width: 100%; height: auto; display: block; }
+
+h1,h2,h3,h4,h5,h6 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--text-primary);
+}
+
+/* ============================================
+   SCROLLBAR
+============================================ */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-dark); }
+::-webkit-scrollbar-thumb { background: var(--gradient-neon); border-radius: 3px; }
+
+/* ============================================
+   UTILITIES
+============================================ */
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.glass {
+  background: var(--bg-glass);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius);
+}
+
+.neon-text {
+  background: var(--gradient-neon);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 50px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  background: var(--gradient-main);
+  color: white;
+}
+
+/* ============================================
+   HEADER
+============================================ */
+#header-outer {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  z-index: 1000;
+  transition: var(--transition);
+}
+
+#header-outer.scrolled {
+  background: rgba(5, 5, 16, 0.95);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border-glass);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 70px;
+  gap: 20px;
+}
+
+/* Logo */
+.blog-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  background: var(--gradient-neon);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  white-space: nowrap;
+}
+
+.blog-title a { color: inherit; background: inherit; -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.blog-title a:hover { opacity: 0.85; }
+
+/* Nav */
+#main-nav { display: flex; align-items: center; gap: 4px; }
+
+#main-nav .PageList ul,
+#main-nav ul {
+  display: flex;
+  list-style: none;
+  gap: 4px;
+  margin: 0; padding: 0;
+}
+
+#main-nav a, .nav-link {
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: var(--transition);
+  white-space: nowrap;
+}
+
+#main-nav a:hover, .nav-link:hover {
+  color: var(--neon-blue);
+  background: rgba(0, 212, 255, 0.08);
+}
+
+/* Header Search */
+.header-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.header-search input {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--border-glass);
+  border-radius: 50px;
+  padding: 8px 40px 8px 16px;
+  color: var(--text-primary);
+  font-size: 0.875rem;
+  width: 200px;
+  transition: var(--transition);
+  outline: none;
+}
+
+.header-search input:focus {
+  width: 260px;
+  border-color: var(--neon-blue);
+  box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.1);
+  background: rgba(0, 212, 255, 0.05);
+}
+
+.header-search button {
+  position: absolute;
+  right: 12px;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 0.875rem;
+}
+
+/* Hamburger */
+.hamburger-btn {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 5px;
+}
+
+.hamburger-btn span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--neon-blue);
+  border-radius: 2px;
+  transition: var(--transition);
+}
+
+/* Mobile Nav Overlay */
+#mobile-nav {
+  display: none;
+  position: fixed;
+  top: 70px; left: 0;
+  width: 100%; height: calc(100vh - 70px);
+  background: rgba(5, 5, 16, 0.98);
+  backdrop-filter: blur(20px);
+  z-index: 999;
+  overflow-y: auto;
+  padding: 30px 20px;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#mobile-nav.open { display: flex; }
+
+#mobile-nav a {
+  display: block;
+  padding: 14px 18px;
+  border-radius: var(--radius);
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  border: 1px solid transparent;
+  transition: var(--transition);
+}
+
+#mobile-nav a:hover {
+  color: var(--neon-blue);
+  background: rgba(0, 212, 255, 0.08);
+  border-color: var(--border-glass);
+}
+
+/* ============================================
+   HERO SECTION
+============================================ */
+#hero-section {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 120px 20px 80px;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 80% at 50% -20%, rgba(0, 102, 255, 0.3), transparent),
+              radial-gradient(ellipse 60% 60% at 80% 50%, rgba(124, 58, 237, 0.2), transparent),
+              radial-gradient(ellipse 40% 40% at 20% 80%, rgba(0, 212, 255, 0.1), transparent);
+}
+
+.hero-particles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  width: 2px; height: 2px;
+  background: var(--neon-blue);
+  border-radius: 50%;
+  animation: float-particle linear infinite;
+  opacity: 0;
+}
+
+@keyframes float-particle {
+  0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(-100px) translateX(50px); opacity: 0; }
+}
+
+.hero-content {
+  position: relative;
+  text-align: center;
+  max-width: 800px;
+  z-index: 2;
+}
+
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  border-radius: 50px;
+  background: rgba(0, 212, 255, 0.1);
+  border: 1px solid rgba(0, 212, 255, 0.3);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--neon-blue);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 24px;
+  animation: fadeInDown 0.8s ease;
+}
+
+.hero-tag .dot {
+  width: 6px; height: 6px;
+  background: var(--neon-blue);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%,100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.5); }
+}
+
+.hero-title {
+  font-size: clamp(2.2rem, 6vw, 4.5rem);
+  font-weight: 900;
+  line-height: 1.1;
+  margin-bottom: 24px;
+  animation: fadeInUp 0.8s ease 0.2s both;
+}
+
+.hero-title .highlight {
+  background: var(--gradient-neon);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-subtitle {
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  color: var(--text-secondary);
+  margin-bottom: 40px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+  animation: fadeInUp 0.8s ease 0.4s both;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+  animation: fadeInUp 0.8s ease 0.6s both;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 32px;
+  border-radius: 50px;
+  background: var(--gradient-neon);
+  color: var(--bg-dark);
+  font-weight: 700;
+  font-size: 0.95rem;
+  transition: var(--transition);
+  border: none;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(45deg, transparent, rgba(255,255,255,0.2), transparent);
+  transform: translateX(-100%);
+  transition: 0.5s;
+}
+
+.btn-primary:hover::before { transform: translateX(100%); }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0, 212, 255, 0.4); color: var(--bg-dark); }
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 32px;
+  border-radius: 50px;
+  background: transparent;
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: var(--transition);
+  border: 1px solid var(--border-glass);
+}
+
+.btn-secondary:hover {
+  background: rgba(0, 212, 255, 0.08);
+  border-color: var(--neon-blue);
+  color: var(--neon-blue);
+  transform: translateY(-2px);
+}
+
+/* Hero Stats */
+.hero-stats {
+  display: flex;
+  gap: 40px;
+  justify-content: center;
+  margin-top: 60px;
+  flex-wrap: wrap;
+  animation: fadeInUp 0.8s ease 0.8s both;
+}
+
+.stat-item { text-align: center; }
+
+.stat-num {
+  font-size: 2rem;
+  font-weight: 800;
+  background: var(--gradient-neon);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.stat-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================
+   MAIN LAYOUT
+============================================ */
+#main-wrapper {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+#content-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 30px;
+  align-items: start;
+  padding: 40px 0 60px;
+}
+
+/* ============================================
+   SECTION HEADERS
+============================================ */
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+
+.section-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.section-title::before {
+  content: '';
+  display: block;
+  width: 4px;
+  height: 24px;
+  background: var(--gradient-neon);
+  border-radius: 2px;
+}
+
+.see-all {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--neon-blue);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  opacity: 0.8;
+  transition: var(--transition);
+}
+
+.see-all:hover { opacity: 1; color: var(--neon-purple); }
+
+/* ============================================
+   AD BANNERS - ADSTERRA
+============================================ */
+.ad-banner-728 {
+  width: 100%;
+  max-width: 728px;
+  margin: 0 auto 40px;
+  text-align: center;
+  min-height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255,255,255,0.02);
+  border: 1px dashed rgba(0, 212, 255, 0.15);
+  border-radius: var(--radius);
+}
+
+.ad-banner-300 {
+  width: 100%;
+  min-height: 250px;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255,255,255,0.02);
+  border: 1px dashed rgba(0, 212, 255, 0.15);
+  border-radius: var(--radius);
+}
+
+/* ============================================
+   FEATURED POST
+============================================ */
+.featured-post {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin-bottom: 40px;
+  min-height: 400px;
+  background: var(--bg-card);
+}
+
+.featured-post-img {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.featured-post:hover .featured-post-img { transform: scale(1.03); }
+
+.featured-post-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(5,5,16,0.95) 0%, rgba(5,5,16,0.3) 60%, transparent 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 30px;
+}
+
+.featured-badge {
+  position: absolute;
+  top: 20px; left: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 50px;
+  background: rgba(0, 212, 255, 0.2);
+  border: 1px solid var(--neon-blue);
+  color: var(--neon-blue);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.featured-category { margin-bottom: 10px; }
+
+.featured-title {
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 800;
+  margin-bottom: 12px;
+  color: white;
+  line-height: 1.3;
+}
+
+.featured-meta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.6);
+  flex-wrap: wrap;
+}
+
+.featured-meta span { display: flex; align-items: center; gap: 4px; }
+
+/* ============================================
+   POST GRID
+============================================ */
+.posts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+/* ============================================
+   POST CARD
+============================================ */
+.post-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: var(--transition);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.post-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--gradient-neon);
+  opacity: 0;
+  transition: opacity 0.3s;
+  border-radius: var(--radius-lg);
+  z-index: 0;
+  padding: 1px;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+.post-card:hover::before { opacity: 1; }
+.post-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-card), var(--shadow-neon); }
+
+.post-card-img-wrap {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16/9;
+}
+
+.post-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.post-card:hover .post-card-img { transform: scale(1.05); }
+
+.post-card-cat {
+  position: absolute;
+  top: 12px; left: 12px;
+  z-index: 2;
+}
+
+.post-card-body {
+  padding: 20px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: 1;
+}
+
+.post-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.post-card-meta span { display: flex; align-items: center; gap: 4px; }
+
+.post-card-title {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  line-height: 1.4;
+  color: var(--text-primary);
+  transition: var(--transition);
+}
+
+.post-card:hover .post-card-title { color: var(--neon-blue); }
+
+.post-card-excerpt {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 18px;
+  flex: 1;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.read-more-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 18px;
+  border-radius: 50px;
+  background: rgba(0, 212, 255, 0.1);
+  border: 1px solid rgba(0, 212, 255, 0.3);
+  color: var(--neon-blue);
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: var(--transition);
+  align-self: flex-start;
+}
+
+.read-more-btn:hover {
+  background: var(--gradient-neon);
+  color: var(--bg-dark);
+  border-color: transparent;
+  box-shadow: var(--shadow-neon);
+}
+
+/* ============================================
+   TRENDING SECTION
+============================================ */
+.trending-section { margin-bottom: 40px; }
+
+.trending-list { display: flex; flex-direction: column; gap: 16px; }
+
+.trending-item {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius);
+  transition: var(--transition);
+}
+
+.trending-item:hover {
+  border-color: var(--neon-blue);
+  transform: translateX(4px);
+  background: var(--bg-card2);
+}
+
+.trending-num {
+  font-size: 1.8rem;
+  font-weight: 900;
+  background: var(--gradient-neon);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+  min-width: 36px;
+}
+
+.trending-img {
+  width: 80px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.trending-info { flex: 1; min-width: 0; }
+
+.trending-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.4;
+  margin-bottom: 6px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  transition: var(--transition);
+}
+
+.trending-item:hover .trending-title { color: var(--neon-blue); }
+
+.trending-date {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* ============================================
+   TAGS CLOUD
+============================================ */
+.tags-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 40px;
+}
+
+.tag-btn {
+  padding: 6px 14px;
+  border-radius: 50px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-glass);
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-weight: 500;
+  transition: var(--transition);
+  cursor: pointer;
+}
+
+.tag-btn:hover {
+  background: rgba(0, 212, 255, 0.1);
+  border-color: var(--neon-blue);
+  color: var(--neon-blue);
+}
+
+/* ============================================
+   SIDEBAR
+============================================ */
+#sidebar-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  position: sticky;
+  top: 90px;
+}
+
+.widget-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  overflow: hidden;
+  position: relative;
+}
+
+.widget-card::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--gradient-neon);
+}
+
+.widget-title {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-primary);
+}
+
+.widget-title i {
+  background: var(--gradient-neon);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Search Widget */
+.search-widget-form {
+  display: flex;
+  gap: 8px;
+}
+
+.search-widget-input {
+  flex: 1;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--border-glass);
+  border-radius: 8px;
+  padding: 10px 14px;
+  color: var(--text-primary);
+  font-size: 0.875rem;
+  outline: none;
+  transition: var(--transition);
+}
+
+.search-widget-input:focus {
+  border-color: var(--neon-blue);
+  background: rgba(0, 212, 255, 0.05);
+}
+
+.search-widget-btn {
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--gradient-neon);
+  border: none;
+  color: var(--bg-dark);
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.search-widget-btn:hover { opacity: 0.9; }
+
+/* Profile Widget */
+.profile-widget { text-align: center; }
+.profile-avatar {
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin: 0 auto 14px;
+  border: 3px solid transparent;
+  background: var(--gradient-neon) padding-box, var(--gradient-neon) border-box;
+  background-origin: padding-box, border-box;
+}
+
+.profile-name {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.profile-bio {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* Popular Posts Widget */
+.popular-post-item {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.popular-post-item:last-child { border-bottom: none; }
+
+.popular-post-img {
+  width: 60px; height: 50px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.popular-post-title {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.4;
+  transition: var(--transition);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.popular-post-item:hover .popular-post-title { color: var(--neon-blue); }
+
+.popular-post-date {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* Categories Widget */
+.categories-list { list-style: none; }
+
+.categories-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  font-size: 0.875rem;
+  transition: var(--transition);
+}
+
+.categories-list li:last-child { border-bottom: none; }
+.categories-list li:hover a { color: var(--neon-blue); }
+.categories-list a { color: var(--text-secondary); }
+
+.cat-count {
+  background: rgba(0, 212, 255, 0.1);
+  color: var(--neon-blue);
+  padding: 2px 8px;
+  border-radius: 50px;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+/* Social Links Widget */
+.social-links {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.social-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 8px;
+  border-radius: var(--radius);
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border-glass);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: var(--transition);
+}
+
+.social-link i { font-size: 1.2rem; }
+.social-link:hover { transform: translateY(-2px); background: rgba(0, 212, 255, 0.08); color: var(--neon-blue); border-color: var(--neon-blue); }
+
+/* Newsletter Widget */
+.newsletter-form { display: flex; flex-direction: column; gap: 10px; }
+
+.newsletter-input {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--border-glass);
+  border-radius: 8px;
+  padding: 11px 14px;
+  color: var(--text-primary);
+  font-size: 0.875rem;
+  outline: none;
+  transition: var(--transition);
+}
+
+.newsletter-input:focus { border-color: var(--neon-blue); }
+
+.newsletter-btn {
+  padding: 11px;
+  border-radius: 8px;
+  background: var(--gradient-neon);
+  border: none;
+  color: var(--bg-dark);
+  font-weight: 700;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.newsletter-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+
+/* Tags Widget */
+.tags-widget { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.tag-widget-item {
+  padding: 5px 12px;
+  border-radius: 50px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border-glass);
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  transition: var(--transition);
+}
+
+.tag-widget-item:hover {
+  background: rgba(0, 212, 255, 0.1);
+  border-color: var(--neon-blue);
+  color: var(--neon-blue);
+}
+
+/* ============================================
+   SINGLE POST
+============================================ */
+.post-hero {
+  position: relative;
+  height: 500px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin-bottom: 40px;
+}
+
+.post-hero img { width: 100%; height: 100%; object-fit: cover; }
+
+.post-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(5,5,16,0.9) 0%, rgba(5,5,16,0.3) 60%, transparent 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 40px;
+}
+
+.post-header-title {
+  font-size: clamp(1.6rem, 4vw, 2.8rem);
+  font-weight: 900;
+  color: white;
+  margin-bottom: 16px;
+}
+
+.post-meta-bar {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.65);
+}
+
+.post-meta-bar span { display: flex; align-items: center; gap: 6px; }
+
+/* Breadcrumbs */
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.breadcrumb a { color: var(--text-muted); }
+.breadcrumb a:hover { color: var(--neon-blue); }
+.breadcrumb .sep { color: var(--text-muted); opacity: 0.5; }
+.breadcrumb .current { color: var(--neon-blue); }
+
+/* Post Body */
+.post-body {
+  background: var(--bg-card);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-lg);
+  padding: 40px;
+  margin-bottom: 30px;
+}
+
+.post-body h2, .post-body h3, .post-body h4 { margin: 1.5em 0 0.5em; color: var(--text-primary); }
+.post-body h2 { font-size: 1.6rem; }
+.post-body h3 { font-size: 1.3rem; }
+
+.post-body p {
+  color: var(--text-secondary);
+  margin-bottom: 1em;
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+.post-body ul, .post-body ol {
+  color: var(--text-secondary);
+  margin: 1em 0 1em 1.5em;
+  line-height: 1.8;
+}
+
+.post-body blockquote {
+  border-left: 3px solid var(--neon-blue);
+  padding: 16px 20px;
+  margin: 1.5em 0;
+  background: rgba(0, 212, 255, 0.05);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+.post-body img {
+  border-radius: var(--radius);
+  margin: 1.5em auto;
+}
+
+.post-body a { color: var(--neon-blue); }
+.post-body a:hover { color: var(--neon-purple); }
+
+.post-body code {
+  background: rgba(0, 212, 255, 0.1);
+  color: var(--neon-blue);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: monospace;
+  font-size: 0.9em;
+}
+
+.post-body pre {
+  background: #0a0a20;
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius);
+  padding: 20px;
+  overflow-x: auto;
+  margin: 1.5em 0;
+}
+
+.post-body pre code { background: none; color: var(--neon-blue); padding: 0; }
+
+/* Share Buttons */
+.share-section {
+  padding: 24px 0;
+  border-top: 1px solid var(--border-glass);
+  border-bottom: 1px solid var(--border-glass);
+  margin: 24px 0;
+}
+
+.share-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.share-buttons {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.share-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 50px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: var(--transition);
+  border: 1px solid transparent;
+}
+
+.share-btn.twitter { background: rgba(29,161,242,0.15); color: #1da1f2; border-color: rgba(29,161,242,0.3); }
+.share-btn.facebook { background: rgba(66,103,178,0.15); color: #4267b2; border-color: rgba(66,103,178,0.3); }
+.share-btn.whatsapp { background: rgba(37,211,102,0.15); color: #25d366; border-color: rgba(37,211,102,0.3); }
+.share-btn.telegram { background: rgba(0,136,204,0.15); color: #0088cc; border-color: rgba(0,136,204,0.3); }
+.share-btn.copy-link { background: rgba(0,212,255,0.15); color: var(--neon-blue); border-color: rgba(0,212,255,0.3); }
+.share-btn:hover { transform: translateY(-2px); }
+
+/* Tags Post */
+.post-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+/* Related Posts */
+.related-posts { margin-bottom: 30px; }
+
+/* Post Navigation */
+.post-navigation {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 30px;
+}
+
+.post-nav-btn {
+  padding: 16px 20px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius);
+  transition: var(--transition);
+}
+
+.post-nav-btn:hover { border-color: var(--neon-blue); background: var(--bg-card2); }
+.post-nav-label { font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+.post-nav-title { font-size: 0.875rem; font-weight: 600; color: var(--text-primary); }
+
+/* Comments */
+.comments-section {
+  background: var(--bg-card);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-lg);
+  padding: 30px;
+}
+
+.comments-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ============================================
+   PAGINATION
+============================================ */
+.blog-pager {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: 30px 0;
+  flex-wrap: wrap;
+}
+
+.blog-pager a, .blog-pager span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px; height: 40px;
+  border-radius: 8px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-glass);
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.blog-pager a:hover { background: rgba(0,212,255,0.1); border-color: var(--neon-blue); color: var(--neon-blue); }
+.blog-pager .active { background: var(--gradient-neon); color: var(--bg-dark); border-color: transparent; }
+
+/* ============================================
+   FOOTER
+============================================ */
+#footer-outer {
+  background: var(--bg-card);
+  border-top: 1px solid var(--border-glass);
+  margin-top: 60px;
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: 1.5fr repeat(3, 1fr);
+  gap: 40px;
+  padding: 60px 0 40px;
+}
+
+.footer-brand .brand-name {
+  font-size: 1.5rem;
+  font-weight: 800;
+  background: var(--gradient-neon);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 12px;
+}
+
+.footer-brand p {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+.footer-social { display: flex; gap: 10px; }
+
+.footer-social-link {
+  width: 36px; height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--border-glass);
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  transition: var(--transition);
+}
+
+.footer-social-link:hover { background: rgba(0,212,255,0.1); color: var(--neon-blue); border-color: var(--neon-blue); }
+
+.footer-col-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+
+.footer-links a {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: var(--transition);
+}
+
+.footer-links a:hover { color: var(--neon-blue); transform: translateX(4px); }
+.footer-links a::before { content: '→'; font-size: 0.75rem; opacity: 0.5; }
+
+.footer-bottom {
+  border-top: 1px solid var(--border-glass);
+  padding: 20px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.footer-copy {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.footer-legal { display: flex; gap: 20px; }
+.footer-legal a { font-size: 0.8rem; color: var(--text-muted); }
+.footer-legal a:hover { color: var(--neon-blue); }
+
+/* ============================================
+   FLOATING BUTTONS
+============================================ */
+#float-whatsapp {
+  position: fixed;
+  bottom: 80px;
+  right: 20px;
+  width: 52px; height: 52px;
+  background: #25d366;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 1.4rem;
+  z-index: 900;
+  box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+  transition: var(--transition);
+  text-decoration: none;
+}
+
+#float-whatsapp:hover { transform: scale(1.1); color: white; }
+
+#back-to-top {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 44px; height: 44px;
+  background: var(--gradient-neon);
+  border: none;
+  border-radius: 10px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  color: var(--bg-dark);
+  font-size: 1rem;
+  cursor: pointer;
+  z-index: 900;
+  box-shadow: var(--shadow-neon);
+  transition: var(--transition);
+}
+
+#back-to-top.visible { display: flex; }
+#back-to-top:hover { transform: translateY(-3px); }
+
+/* ============================================
+   BLOGGER NATIVE OVERRIDES
+============================================ */
+.blog-feeds, .subscribe-links { display: none; }
+
+.widget { margin-bottom: 0; }
+
+#blog-pager { text-align: center; }
+
+#blog-pager .home-link,
+#blog-pager .newer-link,
+#blog-pager .older-link {
+  display: inline-block;
+  padding: 8px 20px;
+  margin: 4px;
+  border-radius: 8px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-glass);
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  transition: var(--transition);
+}
+
+#blog-pager .home-link:hover,
+#blog-pager .newer-link:hover,
+#blog-pager .older-link:hover {
+  background: rgba(0,212,255,0.1);
+  border-color: var(--neon-blue);
+  color: var(--neon-blue);
+}
+
+.comment-form { color: var(--text-primary); }
+.comment-footer, .comment-header { color: var(--text-muted); }
+
+/* Form fields Blogger */
+.comment-block input, .comment-block textarea {
+  background: rgba(255,255,255,0.05) !important;
+  border: 1px solid var(--border-glass) !important;
+  border-radius: 8px !important;
+  color: var(--text-primary) !important;
+  padding: 10px !important;
+}
+
+/* Labels widget */
+.label-list { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; }
+.label-list li a {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 50px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border-glass);
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  transition: var(--transition);
+}
+.label-list li a:hover {
+  background: rgba(0,212,255,0.1);
+  border-color: var(--neon-blue);
+  color: var(--neon-blue);
+}
+
+/* Archive widget */
+.archive-list { list-style: none; }
+.archive-list li {
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.archive-list li:last-child { border-bottom: none; }
+.archive-list a { font-size: 0.875rem; color: var(--text-secondary); }
+.archive-list a:hover { color: var(--neon-blue); }
+.archive-count {
+  background: rgba(0,212,255,0.1);
+  color: var(--neon-blue);
+  padding: 2px 8px;
+  border-radius: 50px;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+/* ============================================
+   ANIMATIONS
+============================================ */
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============================================
+   RESPONSIVE
+============================================ */
+@media (max-width: 1024px) {
+  #content-wrapper { grid-template-columns: 1fr; }
+  #sidebar-wrapper { position: static; }
+  .footer-top { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 768px) {
+  #main-nav { display: none; }
+  .hamburger-btn { display: flex; }
+  .header-search { display: none; }
+  .posts-grid { grid-template-columns: 1fr; }
+  .post-navigation { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: 1fr; gap: 30px; }
+  .hero-stats { gap: 20px; }
+  .post-hero { height: 280px; }
+  .post-body { padding: 24px; }
+  .post-hero-overlay { padding: 20px; }
+  .featured-post-overlay { padding: 20px; }
+  .featured-post-img { height: 280px; }
+  .featured-post { min-height: 280px; }
+  .ad-banner-728 { display: none; }
+}
+
+@media (max-width: 480px) {
+  .hero-actions { flex-direction: column; align-items: center; }
+  .social-links { grid-template-columns: repeat(3, 1fr); }
+  .footer-bottom { flex-direction: column; text-align: center; }
+}
+
+  ]]></b:skin>
+
+  <b:template-skin>
+    <b:variable default='#0066ff' name='body.background.color' type='color' value='#050510'/>
+    <b:variable default='white' name='body.text.color' type='color' value='#e8eaf6'/>
+    <b:variable default='#0066ff' name='link.color' type='color' value='#00d4ff'/>
+  </b:template-skin>
+
+</head>
+
+<body>
+
+<!-- =============================
+     HEADER
+============================== -->
+<div id='header-outer'>
+  <div class='container'>
+    <div class='header-inner'>
+
+      <!-- Logo -->
+      <div id='header' name='Header'>
+        <b:section class='blog-title-section' id='header-section' maxwidgets='1' showaddelement='no'>
+          <b:widget id='Header1' locked='true' title='NEXUS MIND' type='Header' version='2'>
+            <b:widget-settings>
+              <b:widget-setting name='useImage'>false</b:widget-setting>
+            </b:widget-settings>
+            <b:includable id='main'>
+              <div class='blog-title'>
+                <a expr:href='data:blog.homepageUrl'>
+                  <b:if cond='data:blog.title'>
+                    <data:blog.title/>
+                  <b:else/>
+                    NEXUS MIND
+                  </b:if>
+                </a>
+              </div>
+            </b:includable>
+          </b:widget>
+        </b:section>
+      </div>
+
+      <!-- Desktop Nav -->
+      <nav id='main-nav'>
+        <b:section id='nav-section' maxwidgets='1' name='Navigation' showaddelement='yes'>
+          <b:widget id='PageList1' title='Menú Principal' type='PageList' version='2'>
+            <b:includable id='main'>
+              <b:if cond='data:links'>
+                <ul>
+                  <b:loop values='data:links' var='link'>
+                    <li><a expr:href='data:link.href'><data:link.title/></a></li>
+                  </b:loop>
+                </ul>
+              </b:if>
+            </b:includable>
+          </b:widget>
+        </b:section>
+      </nav>
+
+      <!-- Header Search -->
+      <div class='header-search'>
+        <form action='/search' method='get'>
+          <input name='q' placeholder='Buscar artículos...' type='text'/>
+          <button type='submit'><i class='fas fa-search'/></button>
+        </form>
+      </div>
+
+      <!-- Hamburger -->
+      <button class='hamburger-btn' id='hamburger' onclick='toggleMobileNav()' type='button'>
+        <span/><span/><span/>
+      </button>
+
+    </div>
+  </div>
+</div>
+
+<!-- Mobile Nav -->
+<div id='mobile-nav'>
+  <b:section id='mobile-nav-section' maxwidgets='1' name='Mobile Navigation' showaddelement='yes'>
+    <b:widget id='PageList2' title='Menú Móvil' type='PageList' version='2'>
+      <b:includable id='main'>
+        <b:if cond='data:links'>
+          <b:loop values='data:links' var='link'>
+            <a expr:href='data:link.href'><data:link.title/></a>
+          </b:loop>
+        </b:if>
+      </b:includable>
+    </b:widget>
+  </b:section>
+</div>
+
+<!-- Spacer for fixed header -->
+<div style='height:70px;'/>
+
+<!-- =============================
+     HERO (Solo en home)
+============================== -->
+<b:if cond='data:blog.pageType == &quot;index&quot;'>
+<section id='hero-section'>
+  <div class='hero-bg'/>
+  <div class='hero-particles' id='particles'/>
+  <div class='hero-content'>
+    <div class='hero-tag'>
+      <span class='dot'/>
+      IA &amp; Tecnología · 2025
+    </div>
+    <h1 class='hero-title'>
+      Explora el poder de la<br/>
+      <span class='highlight'>Inteligencia Artificial</span>
+    </h1>
+    <p class='hero-subtitle'>
+      Herramientas, tutoriales y recursos para dominar el futuro digital
+    </p>
+    <div class='hero-actions'>
+      <a class='btn-primary' expr:href='data:blog.homepageUrl + &quot;#blog-posts&quot;'>
+        <i class='fas fa-rocket'/> Explorar Ahora
+      </a>
+      <a class='btn-secondary' href='/search/label/Tutoriales'>
+        <i class='fas fa-graduation-cap'/> Tutoriales
+      </a>
+    </div>
+    <div class='hero-stats'>
+      <div class='stat-item'>
+        <div class='stat-num'>500+</div>
+        <div class='stat-label'>Artículos</div>
+      </div>
+      <div class='stat-item'>
+        <div class='stat-num'>50K+</div>
+        <div class='stat-label'>Lectores</div>
+      </div>
+      <div class='stat-item'>
+        <div class='stat-num'>100+</div>
+        <div class='stat-label'>Recursos</div>
+      </div>
+      <div class='stat-item'>
+        <div class='stat-num'>10+</div>
+        <div class='stat-label'>Categorías</div>
+      </div>
+    </div>
+  </div>
+</section>
+</b:if>
+
+<!-- =============================
+     AD BANNER 728x90 TOP
+============================== -->
+<div class='container'>
+  <div class='ad-banner-728'>
+    <!-- ADSTERRA BANNER 728x90 - Reemplaza este comentario con tu código Adsterra -->
+    <!-- <script async src="//YOUR_ADSTERRA_BANNER_728.js"></script> -->
+    <span style='color:rgba(255,255,255,0.2);font-size:0.75rem;'>Publicidad 728×90</span>
+  </div>
+</div>
+
+<!-- =============================
+     MAIN CONTENT
+============================== -->
+<div id='main-wrapper'>
+  <div id='content-wrapper'>
+
+    <!-- Main Column -->
+    <main id='main-content'>
+
+      <b:if cond='data:blog.pageType == &quot;index&quot;'>
+
+        <!-- FEATURED POST -->
+        <div class='section-header fade-in'>
+          <h2 class='section-title'>Destacado</h2>
+        </div>
+
+        <b:section id='featured-section' maxwidgets='1' name='Publicación Destacada' showaddelement='yes'>
+          <b:widget id='HTML1' title='Post Destacado' type='HTML' version='2'>
+            <b:widget-settings>
+              <b:widget-setting name='content'>&lt;div class="featured-post-placeholder" style="background:var(--bg-card);border:1px dashed var(--border-glass);border-radius:var(--radius-lg);padding:30px;text-align:center;margin-bottom:20px;"&gt;&lt;p style="color:var(--text-muted)"&gt;Añade aquí tu post destacado usando HTML personalizado&lt;/p&gt;&lt;/div&gt;</b:widget-setting>
+            </b:widget-settings>
+            <b:includable id='main'>
+              <div><data:content/></div>
+            </b:includable>
+          </b:widget>
+        </b:section>
+
+        <!-- ÚLTIMAS PUBLICACIONES -->
+        <div class='section-header fade-in' id='blog-posts'>
+          <h2 class='section-title'>Últimas Publicaciones</h2>
+          <a class='see-all' href='/'>Ver todo <i class='fas fa-arrow-right'/></a>
+        </div>
+
+      </b:if>
+
+      <!-- BLOG POSTS -->
+      <b:section class='main' id='main' maxwidgets='1' name='Blog Posts' showaddelement='no'>
+        <b:widget id='Blog1' locked='true' title='Publicaciones del Blog' type='Blog' version='2'>
+          <b:includable id='main' var='top'>
+
+            <b:if cond='data:blog.pageType == &quot;index&quot;'>
+              <div class='posts-grid'>
+                <b:loop values='data:posts' var='post'>
+                  <div class='post-card fade-in'>
+                    <div class='post-card-img-wrap'>
+                      <b:if cond='data:post.featuredImage'>
+                        <img class='post-card-img' expr:alt='data:post.title' expr:src='data:post.featuredImage' loading='lazy'/>
+                      <b:else/>
+                        <div style='width:100%;height:180px;background:var(--bg-card2);display:flex;align-items:center;justify-content:center;'>
+                          <i class='fas fa-microchip' style='font-size:2rem;color:var(--neon-blue);opacity:0.4;'/>
+                        </div>
+                      </b:if>
+                      <b:if cond='data:post.labels'>
+                        <div class='post-card-cat'>
+                          <span class='badge'><data:post.labels.first.name/></span>
+                        </div>
+                      </b:if>
+                    </div>
+                    <div class='post-card-body'>
+                      <div class='post-card-meta'>
+                        <span><i class='fas fa-calendar'/> <data:post.dateHeader/></span>
+                        <span><i class='fas fa-user'/> <data:post.author.name/></span>
+                      </div>
+                      <h2 class='post-card-title'>
+                        <a expr:href='data:post.url'><data:post.title/></a>
+                      </h2>
+                      <p class='post-card-excerpt'><data:post.snippet/></p>
+                      <a class='read-more-btn' expr:href='data:post.url'>
+                        Leer Más <i class='fas fa-arrow-right'/>
+                      </a>
+                    </div>
+                  </div>
+                </b:loop>
+              </div>
+            </b:if>
+
+            <!-- SINGLE POST VIEW -->
+            <b:if cond='data:blog.pageType == &quot;item&quot;'>
+              <b:loop values='data:posts' var='post'>
+                <article>
+                  <!-- Breadcrumbs -->
+                  <nav class='breadcrumb'>
+                    <a expr:href='data:blog.homepageUrl'><i class='fas fa-home'/> Inicio</a>
+                    <span class='sep'>/</span>
+                    <b:if cond='data:post.labels'>
+                      <a expr:href='data:post.labels.first.url'><data:post.labels.first.name/></a>
+                      <span class='sep'>/</span>
+                    </b:if>
+                    <span class='current'><data:post.title/></span>
+                  </nav>
+
+                  <!-- Post Hero -->
+                  <b:if cond='data:post.featuredImage'>
+                    <div class='post-hero'>
+                      <img expr:alt='data:post.title' expr:src='data:post.featuredImage' loading='lazy'/>
+                      <div class='post-hero-overlay'>
+                        <b:if cond='data:post.labels'>
+                          <div style='margin-bottom:12px;'>
+                            <b:loop values='data:post.labels' var='label'>
+                              <a class='badge' expr:href='data:label.url'><data:label.name/></a>
+                            </b:loop>
+                          </div>
+                        </b:if>
+                        <h1 class='post-header-title'><data:post.title/></h1>
+                        <div class='post-meta-bar'>
+                          <span><i class='fas fa-user'/> <data:post.author.name/></span>
+                          <span><i class='fas fa-calendar'/> <data:post.dateHeader/></span>
+                          <span><i class='fas fa-clock'/> 5 min lectura</span>
+                        </div>
+                      </div>
+                    </div>
+                  <b:else/>
+                    <div style='margin-bottom:30px;'>
+                      <b:if cond='data:post.labels'>
+                        <div style='margin-bottom:12px;'>
+                          <b:loop values='data:post.labels' var='label'>
+                            <a class='badge' expr:href='data:label.url'><data:label.name/></a>
+                          </b:loop>
+                        </div>
+                      </b:if>
+                      <h1 style='font-size:clamp(1.6rem,4vw,2.8rem);font-weight:900;margin-bottom:16px;'><data:post.title/></h1>
+                      <div class='post-meta-bar' style='color:var(--text-muted);'>
+                        <span><i class='fas fa-user'/> <data:post.author.name/></span>
+                        <span><i class='fas fa-calendar'/> <data:post.dateHeader/></span>
+                      </div>
+                    </div>
+                  </b:if>
+
+                  <!-- Post Body -->
+                  <div class='post-body'>
+                    <div class='post-body-content'>
+                      <data:post.body/>
+                    </div>
+
+                    <!-- Tags -->
+                    <b:if cond='data:post.labels'>
+                      <div class='post-tags'>
+                        <b:loop values='data:post.labels' var='label'>
+                          <a class='tag-btn' expr:href='data:label.url'><i class='fas fa-tag'/> <data:label.name/></a>
+                        </b:loop>
+                      </div>
+                    </b:if>
+
+                    <!-- Share -->
+                    <div class='share-section'>
+                      <div class='share-title'><i class='fas fa-share-alt'/> Compartir este artículo</div>
+                      <div class='share-buttons'>
+                        <a class='share-btn twitter' expr:href='&quot;https://twitter.com/intent/tweet?url=&quot; + data:post.url + &quot;&amp;text=&quot; + data:post.title' rel='noopener' target='_blank'>
+                          <i class='fab fa-twitter'/> Twitter
+                        </a>
+                        <a class='share-btn facebook' expr:href='&quot;https://www.facebook.com/sharer/sharer.php?u=&quot; + data:post.url' rel='noopener' target='_blank'>
+                          <i class='fab fa-facebook-f'/> Facebook
+                        </a>
+                        <a class='share-btn whatsapp' expr:href='&quot;https://wa.me/?text=&quot; + data:post.title + &quot; &quot; + data:post.url' rel='noopener' target='_blank'>
+                          <i class='fab fa-whatsapp'/> WhatsApp
+                        </a>
+                        <a class='share-btn telegram' expr:href='&quot;https://t.me/share/url?url=&quot; + data:post.url + &quot;&amp;text=&quot; + data:post.title' rel='noopener' target='_blank'>
+                          <i class='fab fa-telegram-plane'/> Telegram
+                        </a>
+                        <button class='share-btn copy-link' onclick='copyLink()' type='button'>
+                          <i class='fas fa-link'/> Copiar enlace
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Related Posts -->
+                  <b:if cond='data:post.labels'>
+                    <section class='related-posts fade-in'>
+                      <div class='section-header'>
+                        <h3 class='section-title'>Artículos Relacionados</h3>
+                      </div>
+                      <div class='posts-grid' id='related-container'>
+                        <p style='color:var(--text-muted);font-size:0.875rem;'>Cargando artículos relacionados...</p>
+                      </div>
+                    </section>
+                  </b:if>
+
+                  <!-- Post Navigation -->
+                  <div class='post-navigation'>
+                    <b:if cond='data:post.nextPost'>
+                      <a class='post-nav-btn' expr:href='data:post.nextPost.url'>
+                        <div class='post-nav-label'><i class='fas fa-arrow-left'/> Anterior</div>
+                        <div class='post-nav-title'><data:post.nextPost.title/></div>
+                      </a>
+                    <b:else/>
+                      <div/>
+                    </b:if>
+                    <b:if cond='data:post.prevPost'>
+                      <a class='post-nav-btn' expr:href='data:post.prevPost.url' style='text-align:right;'>
+                        <div class='post-nav-label'>Siguiente <i class='fas fa-arrow-right'/></div>
+                        <div class='post-nav-title'><data:post.prevPost.title/></div>
+                      </a>
+                    </b:if>
+                  </div>
+
+                  <!-- Ad 300x250 In-Post -->
+                  <div class='ad-banner-300' style='margin-bottom:30px;'>
+                    <!-- ADSTERRA 300x250 IN-POST - Reemplaza con tu código -->
+                    <span style='color:rgba(255,255,255,0.2);font-size:0.75rem;'>Publicidad 300×250</span>
+                  </div>
+
+                  <!-- Comments -->
+                  <div class='comments-section'>
+                    <div class='comments-title'>
+                      <i class='fas fa-comments'/>
+                      <span>Comentarios</span>
+                    </div>
+                    <b:include data='post' name='comment-form'/>
+                  </div>
+
+                </article>
+              </b:loop>
+            </b:if>
+
+            <!-- PAGE TYPE -->
+            <b:if cond='data:blog.pageType == &quot;static_page&quot;'>
+              <b:loop values='data:posts' var='post'>
+                <article>
+                  <div class='post-body'>
+                    <h1 style='font-size:2rem;font-weight:900;margin-bottom:24px;'><data:post.title/></h1>
+                    <data:post.body/>
+                  </div>
+                </article>
+              </b:loop>
+            </b:if>
+
+            <!-- PAGINATION -->
+            <div id='blog-pager'>
+              <b:if cond='data:newerPageUrl'>
+                <a class='newer-link' expr:href='data:newerPageUrl'>
+                  <i class='fas fa-chevron-left'/> Más recientes
+                </a>
+              </b:if>
+              <b:if cond='data:blog.homepageUrl == data:blog.url'>
+              <b:else/>
+                <a class='home-link' expr:href='data:blog.homepageUrl'>
+                  <i class='fas fa-home'/>
+                </a>
+              </b:if>
+              <b:if cond='data:olderPageUrl'>
+                <a class='older-link' expr:href='data:olderPageUrl'>
+                  Más antiguas <i class='fas fa-chevron-right'/>
+                </a>
+              </b:if>
+            </div>
+
+            <!-- Comment Form Includable -->
+            <b:includable id='comment-form' var='post'>
+              <div id='comments'>
+                <b:if cond='data:post.allowComments'>
+                  <b:include name='comment-list'/>
+                  <b:include name='comment-form-fragment'/>
+                </b:if>
+              </div>
+            </b:includable>
+
+            <b:includable id='comment-list'>
+              <b:if cond='data:post.comments'>
+                <b:loop values='data:post.comments' var='comment'>
+                  <div class='comment-block' style='padding:16px;margin-bottom:12px;background:rgba(255,255,255,0.03);border-radius:var(--radius);border:1px solid var(--border-glass);'>
+                    <div class='comment-header' style='display:flex;align-items:center;gap:10px;margin-bottom:10px;'>
+                      <img expr:src='data:comment.favicon' height='32' style='border-radius:50%;' width='32'/>
+                      <strong style='color:var(--text-primary);font-size:0.875rem;'><data:comment.author.name/></strong>
+                      <span style='font-size:0.75rem;color:var(--text-muted);'><data:comment.timestamp/></span>
+                    </div>
+                    <div style='color:var(--text-secondary);font-size:0.875rem;line-height:1.6;'><data:comment.body/></div>
+                  </div>
+                </b:loop>
+              </b:if>
+            </b:includable>
+
+            <b:includable id='comment-form-fragment'>
+              <div id='comment-form' style='margin-top:20px;'>
+                <p style='font-size:0.875rem;color:var(--text-muted);margin-bottom:12px;'>
+                  <a expr:href='data:post.addCommentUrl' style='color:var(--neon-blue);'>
+                    <i class='fas fa-plus'/> Deja un comentario
+                  </a>
+                </p>
+              </div>
+            </b:includable>
+
+          </b:includable>
+        </b:widget>
+      </b:section>
+
+    </main>
+
+    <!-- =============================
+         SIDEBAR
+    ============================== -->
+    <aside id='sidebar-wrapper'>
+
+      <!-- Adsterra 300x250 -->
+      <div class='ad-banner-300'>
+        <!-- ADSTERRA BANNER 300x250 - Reemplaza este comentario con tu código Adsterra -->
+        <span style='color:rgba(255,255,255,0.2);font-size:0.75rem;'>Publicidad 300×250</span>
+      </div>
+
+      <b:section id='sidebar' maxwidgets='15' name='Sidebar' showaddelement='yes'>
+
+        <!-- Search Widget -->
+        <b:widget id='SearchBox1' title='Buscar' type='SearchBox' version='2'>
+          <b:includable id='main'>
+            <div class='widget-card'>
+              <div class='widget-title'><i class='fas fa-search'/> Buscar</div>
+              <form action='/search' class='search-widget-form' method='get'>
+                <input class='search-widget-input' name='q' placeholder='Buscar artículos...' type='text'/>
+                <button class='search-widget-btn' type='submit'><i class='fas fa-search'/></button>
+              </form>
+            </div>
+          </b:includable>
+        </b:widget>
+
+        <!-- Profile Widget -->
+        <b:widget id='Profile1' title='Sobre Nosotros' type='Profile' version='2'>
+          <b:includable id='main'>
+            <div class='widget-card profile-widget'>
+              <div class='widget-title'><i class='fas fa-user-circle'/> <data:title/></div>
+              <b:if cond='data:authors.size == 1'>
+                <b:loop values='data:authors' var='author'>
+                  <b:if cond='data:author.photo.url'>
+                    <img class='profile-avatar' expr:alt='data:author.displayName' expr:src='data:author.photo.url'/>
+                  <b:else/>
+                    <div class='profile-avatar' style='background:var(--gradient-neon);display:flex;align-items:center;justify-content:center;'>
+                      <i class='fas fa-user' style='font-size:1.5rem;color:var(--bg-dark);'/>
+                    </div>
+                  </b:if>
+                  <div class='profile-name'><data:author.displayName/></div>
+                  <b:if cond='data:author.aboutMe'>
+                    <p class='profile-bio'><data:author.aboutMe/></p>
+                  </b:if>
+                  <b:if cond='data:author.profileUrl'>
+                    <a class='btn-secondary' expr:href='data:author.profileUrl' style='margin-top:14px;display:inline-flex;' target='_blank'>
+                      Ver Perfil <i class='fas fa-external-link-alt'/>
+                    </a>
+                  </b:if>
+                </b:loop>
+              </b:if>
+            </div>
+          </b:includable>
+        </b:widget>
+
+        <!-- Popular Posts Widget -->
+        <b:widget id='PopularPosts1' title='Lo Más Popular' type='PopularPosts' version='2'>
+          <b:includable id='main'>
+            <div class='widget-card'>
+              <div class='widget-title'><i class='fas fa-fire'/> <data:title/></div>
+              <div>
+                <b:loop values='data:posts' var='post'>
+                  <div class='popular-post-item'>
+                    <b:if cond='data:post.featuredImage'>
+                      <img class='popular-post-img' expr:alt='data:post.title' expr:src='data:post.featuredImage' loading='lazy'/>
+                    <b:else/>
+                      <div class='popular-post-img' style='background:var(--bg-card2);display:flex;align-items:center;justify-content:center;'>
+                        <i class='fas fa-microchip' style='color:var(--neon-blue);opacity:0.4;'/>
+                      </div>
+                    </b:if>
+                    <div>
+                      <a class='popular-post-title' expr:href='data:post.href'><data:post.title/></a>
+                      <div class='popular-post-date'><data:post.published/></div>
+                    </div>
+                  </div>
+                </b:loop>
+              </div>
+            </div>
+          </b:includable>
+        </b:widget>
+
+        <!-- Labels Widget -->
+        <b:widget id='Label1' title='Categorías' type='Label' version='2'>
+          <b:includable id='main'>
+            <div class='widget-card'>
+              <div class='widget-title'><i class='fas fa-folder'/> <data:title/></div>
+              <ul class='categories-list'>
+                <b:loop values='data:labels' var='label'>
+                  <li>
+                    <a expr:href='data:label.url'><data:label.name/></a>
+                    <span class='cat-count'><data:label.count/></span>
+                  </li>
+                </b:loop>
+              </ul>
+            </div>
+          </b:includable>
+        </b:widget>
+
+        <!-- Archive Widget -->
+        <b:widget id='BlogArchive1' title='Archivo' type='BlogArchive' version='2'>
+          <b:includable id='main'>
+            <div class='widget-card'>
+              <div class='widget-title'><i class='fas fa-archive'/> <data:title/></div>
+              <ul class='archive-list'>
+                <b:loop values='data:data' var='i'>
+                  <li>
+                    <a expr:href='data:i.url'><data:i.name/></a>
+                    <span class='archive-count'><data:i.post-count/></span>
+                  </li>
+                </b:loop>
+              </ul>
+            </div>
+          </b:includable>
+        </b:widget>
+
+        <!-- Newsletter Widget (HTML) -->
+        <b:widget id='HTML2' title='Newsletter' type='HTML' version='2'>
+          <b:widget-settings>
+            <b:widget-setting name='content'>&lt;div class="widget-card"&gt;
+&lt;div class="widget-title"&gt;&lt;i class="fas fa-envelope"&gt;&lt;/i&gt; Newsletter&lt;/div&gt;
+&lt;p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:14px;"&gt;Recibe las últimas noticias de IA y tecnología directo en tu correo.&lt;/p&gt;
+&lt;div class="newsletter-form"&gt;
+&lt;input class="newsletter-input" placeholder="tu@email.com" type="email"/&gt;
+&lt;button class="newsletter-btn"&gt;&lt;i class="fas fa-paper-plane"&gt;&lt;/i&gt; Suscribirme&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;</b:widget-setting>
+          </b:widget-settings>
+          <b:includable id='main'>
+            <div><data:content/></div>
+          </b:includable>
+        </b:widget>
+
+        <!-- Social Links Widget -->
+        <b:widget id='HTML3' title='Redes Sociales' type='HTML' version='2'>
+          <b:widget-settings>
+            <b:widget-setting name='content'>&lt;div class="widget-card"&gt;
+&lt;div class="widget-title"&gt;&lt;i class="fas fa-share-alt"&gt;&lt;/i&gt; Síguenos&lt;/div&gt;
+&lt;div class="social-links"&gt;
+&lt;a class="social-link" href="#" target="_blank"&gt;&lt;i class="fab fa-youtube" style="color:#ff0000"&gt;&lt;/i&gt;YouTube&lt;/a&gt;
+&lt;a class="social-link" href="#" target="_blank"&gt;&lt;i class="fab fa-twitter" style="color:#1da1f2"&gt;&lt;/i&gt;Twitter&lt;/a&gt;
+&lt;a class="social-link" href="#" target="_blank"&gt;&lt;i class="fab fa-instagram" style="color:#e1306c"&gt;&lt;/i&gt;Instagram&lt;/a&gt;
+&lt;a class="social-link" href="#" target="_blank"&gt;&lt;i class="fab fa-facebook-f" style="color:#4267b2"&gt;&lt;/i&gt;Facebook&lt;/a&gt;
+&lt;a class="social-link" href="#" target="_blank"&gt;&lt;i class="fab fa-telegram-plane" style="color:#0088cc"&gt;&lt;/i&gt;Telegram&lt;/a&gt;
+&lt;a class="social-link" href="#" target="_blank"&gt;&lt;i class="fab fa-tiktok"&gt;&lt;/i&gt;TikTok&lt;/a&gt;
+&lt;/div&gt;
+&lt;/div&gt;</b:widget-setting>
+          </b:widget-settings>
+          <b:includable id='main'>
+            <div><data:content/></div>
+          </b:includable>
+        </b:widget>
+
+        <!-- Adsterra Native Ad Widget -->
+        <b:widget id='HTML4' title='Publicidad Adsterra Native' type='HTML' version='2'>
+          <b:widget-settings>
+            <b:widget-setting name='content'>&lt;!-- ADSTERRA NATIVE ADS - Reemplaza con tu código Adsterra --&gt;
+&lt;!-- &lt;script async src="//YOUR_ADSTERRA_NATIVE.js"&gt;&lt;/script&gt; --&gt;</b:widget-setting>
+          </b:widget-settings>
+          <b:includable id='main'>
+            <div><data:content/></div>
+          </b:includable>
+        </b:widget>
+
+        <!-- Contact Form -->
+        <b:widget id='ContactForm1' title='Contacto' type='ContactForm' version='2'>
+          <b:includable id='main'>
+            <div class='widget-card'>
+              <div class='widget-title'><i class='fas fa-envelope-open'/> <data:title/></div>
+              <b:include name='form'/>
+            </div>
+          </b:includable>
+          <b:includable id='form'>
+            <div id='contact-form'>
+              <p style='font-size:0.82rem;color:var(--text-muted);'>
+                <a href='mailto:contacto@nexusmind.com' style='color:var(--neon-blue);'>
+                  <i class='fas fa-envelope'/> contacto@nexusmind.com
+                </a>
+              </p>
+            </div>
+          </b:includable>
+        </b:widget>
+
+      </b:section>
+
+    </aside>
+
+  </div>
+</div>
+
+<!-- =============================
+     AD BANNER 728x90 BOTTOM
+============================== -->
+<div class='container'>
+  <div class='ad-banner-728'>
+    <!-- ADSTERRA BANNER 728x90 BOTTOM - Reemplaza con tu código Adsterra -->
+    <span style='color:rgba(255,255,255,0.2);font-size:0.75rem;'>Publicidad 728×90</span>
+  </div>
+</div>
+
+<!-- =============================
+     FOOTER
+============================== -->
+<footer id='footer-outer'>
+  <div class='container'>
+    <div class='footer-top'>
+      <div class='footer-brand'>
+        <div class='brand-name'>NEXUS MIND</div>
+        <p>La puerta al futuro digital. Exploramos la Inteligencia Artificial, tecnología y recursos para potenciar tu vida digital.</p>
+        <div class='footer-social'>
+          <a class='footer-social-link' href='#' target='_blank'><i class='fab fa-youtube'/></a>
+          <a class='footer-social-link' href='#' target='_blank'><i class='fab fa-twitter'/></a>
+          <a class='footer-social-link' href='#' target='_blank'><i class='fab fa-instagram'/></a>
+          <a class='footer-social-link' href='#' target='_blank'><i class='fab fa-facebook-f'/></a>
+          <a class='footer-social-link' href='#' target='_blank'><i class='fab fa-telegram-plane'/></a>
+        </div>
+      </div>
+      <div>
+        <div class='footer-col-title'>Categorías</div>
+        <ul class='footer-links'>
+          <li><a href='/search/label/Inteligencia%20Artificial'>Inteligencia Artificial</a></li>
+          <li><a href='/search/label/Tecnología'>Tecnología</a></li>
+          <li><a href='/search/label/Aplicaciones'>Aplicaciones</a></li>
+          <li><a href='/search/label/Tutoriales'>Tutoriales</a></li>
+          <li><a href='/search/label/Recursos'>Recursos Digitales</a></li>
+          <li><a href='/search/label/Monetización'>Monetización</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class='footer-col-title'>Explorar</div>
+        <ul class='footer-links'>
+          <li><a expr:href='data:blog.homepageUrl'>Inicio</a></li>
+          <li><a href='/p/nosotros.html'>Sobre Nosotros</a></li>
+          <li><a href='/p/contacto.html'>Contacto</a></li>
+          <li><a href='/sitemap.xml'>Sitemap</a></li>
+          <li><a expr:href='data:blog.homepageUrl + &quot;feeds/posts/default&quot;'>RSS Feed</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class='footer-col-title'>Legal</div>
+        <ul class='footer-links'>
+          <li><a href='/p/politica-de-privacidad.html'>Política de Privacidad</a></li>
+          <li><a href='/p/terminos-y-condiciones.html'>Términos y Condiciones</a></li>
+          <li><a href='/p/aviso-legal.html'>Aviso Legal</a></li>
+          <li><a href='/p/cookies.html'>Política de Cookies</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class='footer-bottom'>
+      <div class='footer-copy'>
+        <script type='text/javascript'>document.write('&copy; ' + new Date().getFullYear() + ' NEXUS MIND · Todos los derechos reservados');</script>
+      </div>
+      <div class='footer-legal'>
+        <a href='/p/politica-de-privacidad.html'>Privacidad</a>
+        <a href='/p/terminos-y-condiciones.html'>Términos</a>
+        <a href='/p/contacto.html'>Contacto</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- =============================
+     ADSTERRA SOCIAL BAR
+============================== -->
+<!-- ADSTERRA SOCIAL BAR - Reemplaza con tu código -->
+<!-- <script async src="//YOUR_ADSTERRA_SOCIALBAR.js"></script> -->
+
+<!-- =============================
+     ADSTERRA POPUNDER
+============================== -->
+<!-- ADSTERRA POPUNDER - Reemplaza con tu código -->
+<!-- <script async src="//YOUR_ADSTERRA_POPUNDER.js"></script> -->
+
+<!-- =============================
+     FLOATING BUTTONS
+============================== -->
+<a href='https://wa.me/TUNUMERO' id='float-whatsapp' target='_blank' title='WhatsApp'>
+  <i class='fab fa-whatsapp'/>
+</a>
+
+<button id='back-to-top' onclick='window.scrollTo({top:0,behavior:&quot;smooth&quot;})' title='Volver arriba' type='button'>
+  <i class='fas fa-chevron-up'/>
+</button>
+
+<!-- =============================
+     JAVASCRIPT
+============================== -->
+<script type='text/javascript'>
+//<![CDATA[
+
+// ============================================
+// HEADER SCROLL EFFECT
+// ============================================
+(function() {
+  var header = document.getElementById('header-outer');
+  var lastScroll = 0;
+
+  window.addEventListener('scroll', function() {
+    var st = window.pageYOffset || document.documentElement.scrollTop;
+    if (st > 60) {
+      header.classList.add('scrolled');
+    } else {
+      header.classList.remove('scrolled');
+    }
+    lastScroll = st;
+  }, { passive: true });
+})();
+
+// ============================================
+// BACK TO TOP
+// ============================================
+(function() {
+  var btn = document.getElementById('back-to-top');
+  window.addEventListener('scroll', function() {
+    if (window.pageYOffset > 400) {
+      btn.classList.add('visible');
+    } else {
+      btn.classList.remove('visible');
+    }
+  }, { passive: true });
+})();
+
+// ============================================
+// MOBILE NAV
+// ============================================
+function toggleMobileNav() {
+  var nav = document.getElementById('mobile-nav');
+  var btn = document.getElementById('hamburger');
+  if (nav) {
+    nav.classList.toggle('open');
+    var isOpen = nav.classList.contains('open');
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+    if (btn) {
+      var spans = btn.querySelectorAll('span');
+      if (isOpen) {
+        spans[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
+        spans[1].style.opacity = '0';
+        spans[2].style.transform = 'rotate(-45deg) translate(5px, -5px)';
+      } else {
+        spans[0].style.transform = '';
+        spans[1].style.opacity = '';
+        spans[2].style.transform = '';
+      }
+    }
+  }
+}
+
+// ============================================
+// FADE IN ON SCROLL
+// ============================================
+(function() {
+  var elements = document.querySelectorAll('.fade-in');
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+
+  elements.forEach(function(el) { observer.observe(el); });
+})();
+
+// ============================================
+// HERO PARTICLES
+// ============================================
+(function() {
+  var container = document.getElementById('particles');
+  if (!container) return;
+  var colors = ['#00d4ff', '#bf5fff', '#39ff14', '#0066ff'];
+  for (var i = 0; i < 30; i++) {
+    var p = document.createElement('div');
+    p.className = 'particle';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.animationDelay = Math.random() * 8 + 's';
+    p.style.animationDuration = (5 + Math.random() * 10) + 's';
+    p.style.background = colors[Math.floor(Math.random() * colors.length)];
+    p.style.width = (1 + Math.random() * 3) + 'px';
+    p.style.height = p.style.width;
+    container.appendChild(p);
+  }
+})();
+
+// ============================================
+// COPY LINK
+// ============================================
+function copyLink() {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(window.location.href).then(function() {
+      showToast('¡Enlace copiado!');
+    });
+  } else {
+    var ta = document.createElement('textarea');
+    ta.value = window.location.href;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    showToast('¡Enlace copiado!');
+  }
+}
+
+// ============================================
+// TOAST NOTIFICATION
+// ============================================
+function showToast(msg) {
+  var t = document.createElement('div');
+  t.textContent = msg;
+  t.style.cssText = 'position:fixed;bottom:80px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--neon-blue);color:var(--bg-dark);padding:10px 24px;border-radius:50px;font-size:0.875rem;font-weight:700;z-index:9999;transition:all 0.3s;opacity:0;';
+  document.body.appendChild(t);
+  requestAnimationFrame(function() {
+    t.style.opacity = '1';
+    t.style.transform = 'translateX(-50%) translateY(0)';
+  });
+  setTimeout(function() {
+    t.style.opacity = '0';
+    t.style.transform = 'translateX(-50%) translateY(20px)';
+    setTimeout(function() { t.remove(); }, 300);
+  }, 2500);
+}
+
+// ============================================
+// LAZY LOAD IMAGES
+// ============================================
+(function() {
+  if ('IntersectionObserver' in window) {
+    var imgs = document.querySelectorAll('img[loading="lazy"]');
+    var imgObs = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          var img = entry.target;
+          if (img.dataset.src) {
+            img.src = img.dataset.src;
+          }
+          imgObs.unobserve(img);
+        }
+      });
+    });
+    imgs.forEach(function(img) { imgObs.observe(img); });
+  }
+})();
+
+// ============================================
+// RELATED POSTS
+// ============================================
+(function() {
+  var container = document.getElementById('related-container');
+  if (!container) return;
+  var labels = document.querySelectorAll('.badge');
+  if (!labels.length) return;
+  var label = labels[0].textContent.trim();
+  var blogUrl = window.location.origin;
+  var apiUrl = blogUrl + '/feeds/posts/default/-/' + encodeURIComponent(label) + '?alt=json&max-results=3&callback=loadRelated';
+  var script = document.createElement('script');
+  script.src = apiUrl;
+  document.head.appendChild(script);
+})();
+
+function loadRelated(data) {
+  var container = document.getElementById('related-container');
+  if (!container || !data.feed || !data.feed.entry) {
+    if (container) container.innerHTML = '<p style="color:var(--text-muted);">No hay artículos relacionados.</p>';
+    return;
+  }
+  var html = '';
+  var entries = data.feed.entry.slice(0, 3);
+  entries.forEach(function(entry) {
+    var title = entry.title.$t;
+    var url = '';
+    for (var i = 0; i < entry.link.length; i++) {
+      if (entry.link[i].rel === 'alternate') { url = entry.link[i].href; break; }
+    }
+    var img = entry.media$thumbnail ? entry.media$thumbnail.url.replace('/s72-c/', '/s400-c/') : '';
+    html += '<div class="post-card fade-in">';
+    if (img) {
+      html += '<div class="post-card-img-wrap"><img class="post-card-img" src="' + img + '" alt="' + title + '" loading="lazy"/></div>';
+    }
+    html += '<div class="post-card-body"><h3 class="post-card-title"><a href="' + url + '">' + title + '</a></h3>';
+    html += '<a class="read-more-btn" href="' + url + '">Leer Más <i class="fas fa-arrow-right"></i></a></div></div>';
+  });
+  container.innerHTML = html;
+  var newItems = container.querySelectorAll('.fade-in');
+  var obs = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.1 });
+  newItems.forEach(function(el) { obs.observe(el); });
+}
+
+// ============================================
+// SMOOTH ANCHOR SCROLL
+// ============================================
+document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+  anchor.addEventListener('click', function(e) {
+    var target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+
+//]]>
+</script>
+
+</body>
+</html>
